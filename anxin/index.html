@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>安心查杀 1.16 下载</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 32px 22px;
+    background: radial-gradient(120% 80% at 50% 0%, #e9f9ef 0%, #f4f6f9 45%, #f4f6f9 100%);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    color: #161b22;
+  }
+  .logo {
+    width: 108px; height: 108px; border-radius: 50%;
+    background: linear-gradient(160deg, #22c55e 0%, #15803d 100%);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 14px 30px rgba(21, 128, 61, .28);
+    animation: pop .5s cubic-bezier(.2, .9, .3, 1.4) both;
+  }
+  @keyframes pop { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .shield {
+    width: 56px; height: 60px; background: #fff;
+    clip-path: polygon(0 0, 100% 0, 100% 58%, 50% 100%, 0 58%);
+    display: flex; align-items: center; justify-content: center; padding-bottom: 8px;
+  }
+  .check { width: 26px; height: 15px; border-left: 6px solid #16a34a; border-bottom: 6px solid #16a34a; transform: rotate(-45deg) translate(2px, -3px); border-radius: 2px; }
+  h1 { margin-top: 22px; font-size: 23px; letter-spacing: .5px; }
+  .ver { margin-top: 8px; font-size: 13px; color: #6b7280; }
+  .status {
+    margin-top: 26px; width: 100%; max-width: 420px;
+    padding: 16px 18px; border-radius: 16px; background: #fff;
+    border: 1px solid #e6eaf0; font-size: 14px; line-height: 1.7; color: #374151; text-align: center;
+  }
+  .status strong { color: #16a34a; }
+  .bar { margin-top: 10px; height: 6px; border-radius: 3px; background: #eef2f6; overflow: hidden; display: none; }
+  .bar i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #22c55e, #16a34a); transition: width .2s linear; }
+  .btn {
+    display: block; width: 100%; max-width: 420px; margin-top: 16px; height: 54px;
+    border: 0; border-radius: 15px; background: linear-gradient(180deg, #22c55e, #16a34a);
+    color: #fff; font-size: 17px; font-weight: 700; letter-spacing: 1px;
+    box-shadow: 0 10px 22px rgba(22, 163, 74, .26); cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:active { transform: translateY(1px) scale(.995); box-shadow: 0 6px 14px rgba(22, 163, 74, .22); }
+  .btn[disabled] { opacity: .6; }
+  .hint {
+    margin-top: 22px; width: 100%; max-width: 420px; font-size: 12.5px; line-height: 1.9;
+    color: #6b7280; text-align: left; background: rgba(255, 255, 255, .7);
+    border: 1px dashed #e0e5ec; border-radius: 14px; padding: 14px 16px;
+  }
+  .hint b { color: #374151; }
+  .meta { margin-top: 20px; font-size: 12px; color: #9aa3af; text-align: center; }
+</style>
+</head>
+<body>
+
+  <div class="logo"><div class="shield"><div class="check"></div></div></div>
+  <h1>安心查杀</h1>
+  <div class="ver">最新版本 1.16 · 安卓 APK · 约 69 KB</div>
+
+  <div class="status" id="status">
+    正在准备下载 <strong>1.16</strong>…
+    <div class="bar" id="bar"><i id="barIn"></i></div>
+  </div>
+
+  <button class="btn" id="btn" type="button">立即下载 1.16</button>
+
+  <div class="hint">
+    <b>安装提示：</b>下载得到的文件名是「安心查杀-1.16.apk」，在通知栏或文件管理器里点开即可安装。第一次安装会被系统拦住，需要在弹窗里允许「安装未知应用」，允许后返回再点一次。<br>
+    <b>覆盖安装：</b>包名与签名和旧版一致，直接覆盖安装，扫描记录和设置都保留。
+  </div>
+
+  <div class="meta">文件大小 70,527 字节 · SHA256 前 8 位 47E5CF1F</div>
+
+<script>
+(function () {
+  var APK = 'https://aka.doubaocdn.com/s/hAORyTlNjJ';
+  var NAME = '安心查杀-1.16.apk';
+  var statusEl = document.getElementById('status');
+  var bar = document.getElementById('bar');
+  var barIn = document.getElementById('barIn');
+  var btn = document.getElementById('btn');
+  var busy = false;
+
+  function say(html) { statusEl.innerHTML = html; }
+
+  function save(blob) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = NAME; a.rel = 'noopener';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () {
+      a.parentNode && a.parentNode.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+    }, 1500);
+    say('已保存为 <strong>' + NAME + '</strong>，请在浏览器下载列表里点开安装。');
+  }
+
+  function download() {
+    if (busy) return;
+    busy = true; btn.disabled = true;
+    bar.style.display = 'block'; barIn.style.width = '0%';
+    say('正在下载 <strong>1.16</strong>…');
+
+    fetch(APK, { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        var total = +(r.headers.get('Content-Length') || 0);
+        if (!r.body || !r.body.getReader) return r.blob();
+        var reader = r.body.getReader();
+        var chunks = [], got = 0;
+        function pump() {
+          return reader.read().then(function (res) {
+            if (res.done) return new Blob(chunks, { type: 'application/vnd.android.package-archive' });
+            chunks.push(res.value); got += res.value.length;
+            if (total) {
+              var pct = Math.min(100, Math.round(got * 100 / total));
+              barIn.style.width = pct + '%';
+              say('正在下载 <strong>1.16</strong>… ' + pct + '%');
+            }
+            return pump();
+          });
+        }
+        return pump();
+      })
+      .then(function (blob) {
+        if (!blob || blob.size < 10000) throw new Error('size ' + (blob && blob.size));
+        return blob;
+      })
+      .then(save)
+      .catch(function (e) {
+        var a = document.createElement('a');
+        a.href = APK; a.rel = 'noopener';
+        document.body.appendChild(a); a.click();
+        setTimeout(function () { a.parentNode && a.parentNode.removeChild(a); }, 1500);
+        say('下载已开始（直连模式）。若存下来的文件名是 .zip，把后缀改成 .apk 就能装。');
+      })
+      .then(function () {
+        busy = false; btn.disabled = false; btn.textContent = '重新下载 1.16';
+      });
+  }
+
+  btn.addEventListener('click', download);
+  window.addEventListener('load', function () { setTimeout(download, 400); });
+})();
+</script>
+</body>
+</html>
