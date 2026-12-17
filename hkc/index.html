@@ -388,7 +388,7 @@
         <ol class="steps">
           <li><span>双击 HKC-Setup-1.0.0.msi 运行安装程序</span></li>
           <li><span>阅读许可协议，勾选「我接受」后点下一步</span></li>
-          <li><span>确认或浏览选择安装位置（默认 E:\HKC-Install）</span></li>
+          <li><span>确认或浏览选择安装位置（默认 E:\\HKC-Install）</span></li>
           <li><span>点击「安装」，等待进度完成即可</span></li>
         </ol>
         <div class="hash">SHA-256<br>8e06f5a10824cb5991fe731bd9d22a08d4b9d6a54767a7c7085ed87b442c053b</div>
@@ -457,6 +457,18 @@
         </div></div>
       </div>
 
+      <div class="qa">
+        <button class="q" type="button" aria-expanded="false"><span>修复了什么问题？</span><span class="sign">+</span></button>
+        <div class="a"><div class="a-inner">
+          <p>本次 1.0.0 安装包的修复版主要修了安装程序本身的 4 个问题：</p>
+          <p><b>1. 点「修复」报 2731 错误。</b>以前在已安装状态下再次双击安装包，在维护界面点「修复」会弹出“错误码是 2731”（Selection Manager 未初始化）。原因是修复/卸载界面在安装流程里排在成本计算之前，按钮执行时环境还没准备好。现在已把维护界面挪到成本计算（CostFinalize）之后，点「修复」可以正常走完。</p>
+          <p><b>2. 修复或覆盖安装时反复弹出 1926 错误。</b>以前修复时会重写桌面快捷方式，而桌面被重定向到 E 盘时，回滚备份文件要写到 <code>E:\Config.Msi\*.rbf</code>，普通权限下无法设置文件安全性，于是弹出“无法为文件 E:\Config.Msi\*.rbf 设置文件安全性。错误: 5”，而且会连弹好几次（实测 6 次），弹完才显示安装好了。现在修复模式只重装程序文件、不再重写快捷方式，同时关闭了回滚备份，不再生成这些 .rbf 文件，弹窗消失。</p>
+          <p><b>3. 同版本无法直接覆盖安装。</b>现在允许同版本升级（AllowSameVersionUpgrades），已经装过旧 1.0.0 的用户再次双击新版安装包即可直接覆盖，不用先卸载。</p>
+          <p><b>4. 默认安装目录冲突。</b>默认安装目录从 <code>E:\HKC</code> 改为 <code>E:\HKC-Install</code>，避免和开发工程目录混在一起；想装到别处仍可在安装时浏览选择。</p>
+          <p>程序功能本身（查杀、实时防护、云查杀、更新、个性化等）没有变化。</p>
+        </div></div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -481,7 +493,6 @@
       panel.style.maxHeight = open ? (panel.scrollHeight + 'px') : '0px';
     }
     btn.addEventListener('click', function(){ setOpen(!qa.classList.contains('open')); });
-    // 初始打开的那项撑开高度
     if (qa.classList.contains('open')) { panel.style.maxHeight = panel.scrollHeight + 'px'; }
   });
   window.addEventListener('resize', function(){
