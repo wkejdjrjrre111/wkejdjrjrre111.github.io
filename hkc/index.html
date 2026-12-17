@@ -341,7 +341,7 @@
         <p>只上传可疑文件的 SHA-256 哈希到云端比对，不上传文件内容，命中云端黑名单立即提示。</p>
       </div>
       <div class="card">
-        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 4v10m0 0 4-4m-4 4-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 4v10m0 0 4-4m-4 4-4-4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 19h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
         <h3>病毒库在线更新</h3>
         <p>软件更新页检查病毒库与程序版本，发现新病毒库点「立即更新」热加载生效；已是最新显示绿色勾，有新版本显示黄色感叹号。</p>
       </div>
@@ -388,7 +388,7 @@
         <ol class="steps">
           <li><span>双击 HKC-Setup-1.0.0.msi 运行安装程序</span></li>
           <li><span>阅读许可协议，勾选「我接受」后点下一步</span></li>
-          <li><span>确认或浏览选择安装位置（默认 E:\\HKC-Install）</span></li>
+          <li><span>确认或浏览选择安装位置（默认 E:\HKC-Install）</span></li>
           <li><span>点击「安装」，等待进度完成即可</span></li>
         </ol>
         <div class="hash">SHA-256<br>8e06f5a10824cb5991fe731bd9d22a08d4b9d6a54767a7c7085ed87b442c053b</div>
@@ -466,6 +466,15 @@
           <p><b>3. 同版本无法直接覆盖安装。</b>现在允许同版本升级（AllowSameVersionUpgrades），已经装过旧 1.0.0 的用户再次双击新版安装包即可直接覆盖，不用先卸载。</p>
           <p><b>4. 默认安装目录冲突。</b>默认安装目录从 <code>E:\HKC</code> 改为 <code>E:\HKC-Install</code>，避免和开发工程目录混在一起；想装到别处仍可在安装时浏览选择。</p>
           <p>程序功能本身（查杀、实时防护、云查杀、更新、个性化等）没有变化。</p>
+        </div></div>
+      </div>
+
+      <div class="qa">
+        <button class="q" type="button" aria-expanded="false"><span>源码公布吗？</span><span class="sign">+</span></button>
+        <div class="a"><div class="a-inner">
+          <p>公布。HKC 的完整源码全部放在公开的 GitHub 仓库里，任何人都可以查看、下载和按协议使用：</p>
+          <p><a href="https://github.com/wkejdjrjrre111/HKC" target="_blank" rel="noopener">github.com/wkejdjrjrre111/HKC</a></p>
+          <p>仓库里包含主程序、界面与告警弹窗（PagUI.dll）、防护引擎（HKC Protection Engine Core.dll）、扫描引擎（Malware Scan.dll）的 C++ 源码，以及 MSI 安装程序的 WiX 定义、许可协议和构建脚本 <code>build.ps1</code>。</p>
         </div></div>
       </div>
 
